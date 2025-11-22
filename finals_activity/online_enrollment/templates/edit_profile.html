@@ -1,0 +1,22 @@
+<h2>Edit Your Profile</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <h3>Address</h3>
+    {{ address_form.as_p }}
+
+    <h3>Student Info</h3>
+    {{ student_form.as_p }}
+
+    <h3>Contact</h3>
+    {{ contact_form.as_p }}
+
+    <h3>Course / Section / Subjects</h3>
+    {{ user_form.as_p }}
+
+    <button type="submit">Save Changes</button>
+</form>
+
+<br>
+<a href="{% url 'home' %}">Back</a>

@@ -1,0 +1,24 @@
+<h2>{{ user.student_info.fname }} {{ user.student_info.lname }}</h2>
+
+<h3>Address</h3>
+<p>{{ user.student_info.address }}</p>
+
+<h3>Contacts</h3>
+<p>Email: {{ user.contact.email }}</p>
+<p>Mother: {{ user.contact.mother_contact }}</p>
+<p>Father: {{ user.contact.father_contact }}</p>
+<p>Personal: {{ user.contact.personal_contact }}</p>
+<p>Emergency: {{ user.contact.emergency_contact }}</p>
+
+<h3>Course and Section</h3>
+<p>{{ user.course }} - {{ user.section }}</p>
+
+<h3>Subjects</h3>
+<ul>
+    {% for sub in user.subjects.all %}
+    <li>{{ sub.subject_code }} - {{ sub.subject_name }}</li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'edit_profile' %}">Edit Profile</a>
+<a href="{% url 'logout' %}">Logout</a>

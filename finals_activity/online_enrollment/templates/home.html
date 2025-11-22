@@ -1,0 +1,14 @@
+<h2>Student List</h2>
+
+<ul>
+    {% for student in students %}
+    <li>
+        <a href="{% url 'student_profile' student.id %}">
+            {{ student.student_info.lname }}, {{ student.student_info.fname }}
+        </a>
+    </li>
+    {% endfor %}
+</ul>
+
+<a href="{% url 'edit_profile' %}">Edit My Profile</a>
+<a href="{% url 'logout' %}">Logout</a>
